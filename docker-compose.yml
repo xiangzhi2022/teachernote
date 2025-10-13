@@ -1,0 +1,18 @@
+﻿version: "3.7"
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.13.1-pg14
+    container_name: techerai-timescaledb
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: techerai
+      POSTGRES_PASSWORD: techerai
+      POSTGRES_DB: techerai
+    volumes:
+      - timescaledb-data:/var/lib/postgresql/data
+volumes:
+  timescaledb-data:
+    driver: local
+

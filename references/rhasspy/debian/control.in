@@ -1,0 +1,9 @@
+Package: rhasspy
+Version: @VERSION@
+Section: utils
+Priority: optional
+Depends: jq,sox,libportaudio2,libatlas3-base,libstdc++6,libgfortran4,supervisor,libopenblas-base,libgomp1,libatomic1
+Recommends: alsa-utils,espeak,flite,mosquitto
+Architecture: @DEBIAN_ARCH@
+Maintainer: Michael Hansen
+Description: Offline voice assistant for many human languages

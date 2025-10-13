@@ -1,0 +1,48 @@
+# Task ID: 2
+# Title: M2 平台扩展与可视化
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: 扩展多端支持并上线家长摘要与实时可视化能力。
+# Details:
+目标：上线 iOS 录音与后台模式、家长授权摘要、状态墙可视化、模型热切换及管理员配置控制台。
+
+# Test Strategy:
+验收依据：iOS 后台录音稳定运行 ≥2 节课；状态墙延迟 ≤1s；模型热切换 3 次以内无数据丢失。
+
+# Subtasks:
+## 1. iOS 后台录音与同步 [pending]
+### Dependencies: None
+### Description: 实现 Flutter iOS 后台录音、权限处理与事件同步队列。
+### Details:
+Owner: Agent Client Zhao
+Acceptance: iOS 后台驻留 60 分钟无断流；前台/后台切换不丢帧；Crash Free Rate ≥99%。
+
+## 2. 家长摘要与授权链路 [pending]
+### Dependencies: None
+### Description: 实现家长角色授权、摘要过滤与默认隐私策略。
+### Details:
+Owner: Agent Backend Wu
+Acceptance: RBAC 权限用例全覆盖；家长摘要默认屏蔽原始音频；权限变更 1 分钟内同步至客户端。
+
+## 3. 班级状态墙实时可视化 [pending]
+### Dependencies: None
+### Description: 构建 Web 状态墙，展示学生行为、TopN 动态与实时事件。
+### Details:
+Owner: Agent Data Sun
+Acceptance: 状态墙刷新延迟 ≤1s；TopN 榜单与数据库一致；支持 3 班级并发展示无卡顿。
+
+## 4. 模型热切换与版本化 [pending]
+### Dependencies: None
+### Description: 实现前后端模型版本管理、热切换与回滚能力。
+### Details:
+Owner: Agent Audio Chen
+Acceptance: 支持至少 3 套模型配置切换；热切换 3 次内无事件丢失；回滚流程 <5 分钟完成。
+
+## 5. 里程碑评审与指标复核 [pending]
+### Dependencies: None
+### Description: 组织多端联调演示，核对状态墙与家长摘要指标，更新路线图。
+### Details:
+Owner: Agent Commander Li
+Acceptance: 评审纪要归档；关键指标达标或有缓解计划；风险列表更新并分派责任人。
+

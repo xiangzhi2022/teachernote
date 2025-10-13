@@ -1,0 +1,55 @@
+# Task ID: 6
+# Title: M6 正式商用准备
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: 完善安装分发、安全集成、容灾策略和运维保障，为正式商用做准备。
+# Details:
+目标：完成 MSIX/MSI 安装签名、IT 集成、离线容灾、运维手册与 SLA、穿透测试与性能压测。
+
+# Test Strategy:
+验收依据：安装失败率 <2%；SSO/RBAC 联调通过；容灾演练恢复时间 <15 分钟；SLA 草案获批；压测满足并发目标。
+
+# Subtasks:
+## 1. 安装打包与签名流程 [pending]
+### Dependencies: None
+### Description: 完成 MSIX/MSI 安装包、签名证书与升级通道。
+### Details:
+Owner: Agent Release Guo
+Acceptance: 安装失败率 <2%；签名证书与时间戳配置合规；升级流程 3 次演练无回滚。
+
+## 2. IT 系统集成与部署 [pending]
+### Dependencies: None
+### Description: 完成 SSO、RBAC、Kiosk/Assigned Access 集成与 IT 运维对接。
+### Details:
+Owner: Agent IT Deng
+Acceptance: SSO/RBAC 联调用例 100% 通过；Kiosk 模式部署脚本交付；IT 运维手册完成评审。
+
+## 3. 离线容灾与数据保留策略 [pending]
+### Dependencies: None
+### Description: 制定并演练离线容灾、数据保留与恢复流程。
+### Details:
+Owner: Agent Resilience Luo
+Acceptance: 容灾演练恢复时间 <15 分钟；数据保留策略符合法规；恢复流程文档通过审计。
+
+## 4. 运维手册与 SLA 草案 [pending]
+### Dependencies: None
+### Description: 编写运维手册、SLA 草案及上线支持计划。
+### Details:
+Owner: Agent Ops Mei
+Acceptance: 运维手册通过 SRE 审核；SLA 草案获管理层批准；上线支持排班表覆盖首月。
+
+## 5. 安全穿透与性能压测 [pending]
+### Dependencies: None
+### Description: 完成穿透测试、性能压测并输出整改闭环。
+### Details:
+Owner: Agent Security Qiao
+Acceptance: 穿透测试 0 个高危漏洞；性能压测达到目标并留有 30% 裕量；整改项全部关闭。
+
+## 6. 商用上线决策与交付 [pending]
+### Dependencies: None
+### Description: 组织上线评审，确认是否进入正式商用并制定交付清单。
+### Details:
+Owner: Agent Commander Li
+Acceptance: Go/No-Go 决策记录；交付清单与责任矩阵确认；上线支持团队就绪。
+

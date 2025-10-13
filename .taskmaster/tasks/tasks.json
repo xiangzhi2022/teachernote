@@ -1,0 +1,572 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "M0–M1 基础能力上线",
+        "description": "冻结协议与权限模型，交付端侧语音管线与事件入库的最小可用版本。",
+        "details": "目标：完成 RNNoise+Silero+Porcupine+Whisper 管线、FastAPI/NestJS 原型、Postgres/Timescale/S3 基础设施并交付 Android 采集 App。",
+        "testStrategy": "验收依据：端侧平均响应 ≤300ms、事件入库成功率 ≥95%、Android 端完成 1 节试听课堂试运行。",
+        "status": "in-progress",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "端侧语音管线 MVP",
+            "description": "实现 RNNoise/Silero VAD/Porcupine 唤醒/Whisper.cpp tiny.zh 推理串联，输出事件结构。",
+            "details": "Owner: Agent Audio Chen\nAcceptance: 单设备端到端延迟 ≤300ms；静默误触发率 <2%；连续 30 分钟运行无崩溃日志。",
+            "status": "in-progress",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 2,
+            "title": "后端事件管线与基础设施",
+            "description": "搭建 FastAPI/NestJS PoC、NATS 通道、Postgres/Timescale Schema 与 S3 加密存储。",
+            "details": "Owner: Agent Backend Wu\nAcceptance: API 延迟 P95 <150ms；事件写入成功率 ≥95%；S3 对象启用 AES-256 与 KMS 分发。",
+            "status": "in-progress",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 3,
+            "title": "Android 采集端 MVP",
+            "description": "交付 Flutter Android 端录音 App，支持后台保活与事件上报。",
+            "details": "Owner: Agent Client Zhao\nAcceptance: 后台驻留时长 ≥45 分钟无掉线；成功上报≥1 节试听课堂（30 分钟）全部事件；权限弹窗完整覆盖。",
+            "status": "in-progress",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 4,
+            "title": "里程碑验收与指标对齐",
+            "description": "组织试听课堂试点，校准 API、端侧延迟与事件准确率指标。",
+            "details": "Owner: Agent Commander Li\nAcceptance: 试点课堂完成验收记录；三项核心指标达标并归档于里程碑报告；风险与后续计划提交给 Steering Meeting。",
+            "status": "in-progress",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 5,
+            "title": "审计日志迁移收尾与 Timescale 验证",
+            "description": "完成 audit_event_logs 迁移脚本 wiring，补充索引策略并重新执行 Timescale/NATS 验证流程。",
+            "details": "Owner: Agent Backend Wu\nDue: 2025-10-09\nAcceptance: Alembic 迁移在 staging 落地，提供 psql 查询与 NATS 订阅输出截图；`docs/api/events_poc_runbook.md` 更新验证结果。",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 6,
+            "title": "Android KeyStore 集成与功耗报告",
+            "description": "在 APK MVP 中落地 KeyStore 加密流程，提交 30/45 分钟功耗测试报告并更新安全文档。",
+            "details": "Owner: Agent Client Zhao\nDue: 2025-10-12\nAcceptance: KeyStore 集成通过 instrumentation 测试，功耗脚本覆盖两段课堂；`docs/security/android_keystore_demo.md` 与 `docs/client/release_notes.md` 补充结果。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 7,
+            "title": "模型依赖内网镜像与延迟复测",
+            "description": "部署 Whisper/RNNoise/Silero/Porcupine 内网镜像，完成端到端延迟复测并刷新 Benchmark。",
+            "details": "Owner: Agent Audio Chen（协同 DevOps）\nDue: 2025-10-08\nAcceptance: 内网镜像可用于 CI/端侧拉取；`docs/perf/audio.md` 与 `audio_metrics.csv` 更新新基线；记录镜像地址与维护责任人。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 8,
+            "title": "日常风险播报与任务状态同步",
+            "description": "每日 Slack 汇报 M0–M1 风险与进度，关键交付合入后同步更新 Taskmaster 状态。",
+            "details": "Owner: Agent Commander Li\nDue: 2025-10-13 (rolling)\nAcceptance: Slack 日报连续无缺，Taskmaster 任务状态在交付当日更新，周报包含风险闭环记录。",
+            "status": "in-progress",
+            "dependencies": [],
+            "parentTaskId": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "M2 平台扩展与可视化",
+        "description": "扩展多端支持并上线家长摘要与实时可视化能力。",
+        "details": "目标：上线 iOS 录音与后台模式、家长授权摘要、状态墙可视化、模型热切换及管理员配置控制台。",
+        "testStrategy": "验收依据：iOS 后台录音稳定运行 ≥2 节课；状态墙延迟 ≤1s；模型热切换 3 次以内无数据丢失。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "iOS 后台录音与同步",
+            "description": "实现 Flutter iOS 后台录音、权限处理与事件同步队列。",
+            "details": "Owner: Agent Client Zhao\nAcceptance: iOS 后台驻留 60 分钟无断流；前台/后台切换不丢帧；Crash Free Rate ≥99%。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 2
+          },
+          {
+            "id": 2,
+            "title": "家长摘要与授权链路",
+            "description": "实现家长角色授权、摘要过滤与默认隐私策略。",
+            "details": "Owner: Agent Backend Wu\nAcceptance: RBAC 权限用例全覆盖；家长摘要默认屏蔽原始音频；权限变更 1 分钟内同步至客户端。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 2
+          },
+          {
+            "id": 3,
+            "title": "班级状态墙实时可视化",
+            "description": "构建 Web 状态墙，展示学生行为、TopN 动态与实时事件。",
+            "details": "Owner: Agent Data Sun\nAcceptance: 状态墙刷新延迟 ≤1s；TopN 榜单与数据库一致；支持 3 班级并发展示无卡顿。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 2
+          },
+          {
+            "id": 4,
+            "title": "模型热切换与版本化",
+            "description": "实现前后端模型版本管理、热切换与回滚能力。",
+            "details": "Owner: Agent Audio Chen\nAcceptance: 支持至少 3 套模型配置切换；热切换 3 次内无事件丢失；回滚流程 <5 分钟完成。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 2
+          },
+          {
+            "id": 5,
+            "title": "里程碑评审与指标复核",
+            "description": "组织多端联调演示，核对状态墙与家长摘要指标，更新路线图。",
+            "details": "Owner: Agent Commander Li\nAcceptance: 评审纪要归档；关键指标达标或有缓解计划；风险列表更新并分派责任人。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "M3 智能洞察迭代",
+        "description": "上线知识点摘要、学习干预与 STT 成本优化，强化报表。",
+        "details": "目标：交付知识点/作业摘要、学习干预提示、Whisper 成本优化策略以及可导出报表与 TopN 行为榜。",
+        "testStrategy": "验收依据：摘要准确度 ≥90%；干预提示命中率 ≥70%；Whisper 成本下降 ≥25%；报表导出成功率 100%。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "知识点与作业摘要引擎",
+            "description": "训练并上线知识点/作业摘要模型，输出与教学计划匹配的要点。",
+            "details": "Owner: Agent Data Sun\nAcceptance: 人工抽查 50 条摘要准确率 ≥90%；摘要生成耗时 ≤5s；支持 PDF 导出对齐排版。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 3
+          },
+          {
+            "id": 2,
+            "title": "学习干预提示体系",
+            "description": "设计行为规则、模型触发阈值与提醒节奏，面向教师推送干预建议。",
+            "details": "Owner: Agent Insights Meng\nAcceptance: 试点 3 班级，干预提示命中率 ≥70%；误报率 <15%；提示内容支持教师二次编辑与反馈闭环。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 3
+          },
+          {
+            "id": 3,
+            "title": "Whisper 成本优化方案",
+            "description": "制定模型阶梯、批处理与推理管线优化，降低 STT 成本。",
+            "details": "Owner: Agent Audio Chen\nAcceptance: 成本基准与优化前后对比报告；平均单小时课堂 STT 成本下降 ≥25%；性能下降不超过 5%。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 3
+          },
+          {
+            "id": 4,
+            "title": "报表导出与 TopN 行为榜",
+            "description": "完善 Timescale/ClickHouse 报表，支持 PDF/CSV 导出与 TopN 动态榜单。",
+            "details": "Owner: Agent Data Sun\nAcceptance: 报表导出 100% 成功；TopN 榜单按自定义时间范围刷新 <3s；导出文件含角色权限过滤。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 3
+          },
+          {
+            "id": 5,
+            "title": "里程碑复盘与实验计划",
+            "description": "主持功能演示、指标复盘和下一阶段实验排期。",
+            "details": "Owner: Agent Commander Li\nAcceptance: 复盘纪要存档；实验 backlog 优先级排序；关键风险与资源缺口提交 Steering 审议。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 3
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "M4 自动化与扩展",
+        "description": "实现自动化报表、跨校部署、设备自治和安全审计能力。",
+        "details": "目标：搭建报表/通知自动化、跨校多租户隔离、设备自愈与远程配置、完善安全审计。",
+        "testStrategy": "验收依据：自动化流程成功率 ≥98%；多租户隔离安全测试通过；设备自愈恢复率 ≥90%；安全审计覆盖关键事件。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "报表与通知自动化",
+            "description": "构建可配置的报表/通知工作流，支持定时发送与条件触发。",
+            "details": "Owner: Agent Automation Fang\nAcceptance: 自动化流程成功率 ≥98%；支持 Cron 与事件触发两类策略；失败重试与告警闭环。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4
+          },
+          {
+            "id": 2,
+            "title": "跨校多租户隔离",
+            "description": "设计并实现跨校租户隔离、配置管理与资源配额策略。",
+            "details": "Owner: Agent Security Qiao\nAcceptance: 租户级数据隔离渗透测试通过；配置变更审计留痕；资源配额超限触发告警。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4
+          },
+          {
+            "id": 3,
+            "title": "设备自治与远程配置",
+            "description": "实现设备自愈策略、远程配置下发与健康度监控。",
+            "details": "Owner: Agent Devices Lin\nAcceptance: 自愈策略 90% 情况下 5 分钟内恢复；远程配置 100 台设备同步成功率 ≥98%；健康度仪表板实时刷新。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4
+          },
+          {
+            "id": 4,
+            "title": "安全审计与合规强化",
+            "description": "完善安全日志、审计报表与合规策略，覆盖关键操作事件。",
+            "details": "Owner: Agent Security Qiao\nAcceptance: 审计日志覆盖 100% 关键操作；合规检查清单通过外部评审；敏感操作告警 <1 分钟触达。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4
+          },
+          {
+            "id": 5,
+            "title": "里程碑评估与扩展策略",
+            "description": "主持跨校部署演示、审阅指标并规划后续扩展路线。",
+            "details": "Owner: Agent Commander Li\nAcceptance: 部署报告归档；风险/依赖列表更新；扩展策略获得管理层确认。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 4
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "M5 质量回归与规模化",
+        "description": "建立端到端自动化、性能与成本监控体系，支持规模化试点。",
+        "details": "目标：交付 E2E 自动化测试、CUDA/OpenVINO 推理优化、STT 成本监控与告警、日志告警与容量规划，以及试点学校部署反馈闭环。",
+        "testStrategy": "验收依据：自动化覆盖率 ≥85%；推理性能提升 ≥30%；重大告警响应 <5 分钟；试点学校满意度 ≥90%。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "端到端自动化测试体系",
+            "description": "构建跨端 E2E 测试、回归脚本与覆盖率统计。",
+            "details": "Owner: Agent QA Zhou\nAcceptance: 自动化覆盖 ≥85% 核心路径；CI 执行时间 <25 分钟；失败用例生成可读报告。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 2,
+            "title": "CUDA/OpenVINO 推理优化",
+            "description": "优化 Whisper 推理在 GPU/CPU 的性能与资源占用。",
+            "details": "Owner: Agent GPU Tang\nAcceptance: CUDA 路径性能提升 ≥30%；OpenVINO CPU 资源占用下降 ≥20%；功耗统计报告归档。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 3,
+            "title": "STT 成本监控与告警",
+            "description": "搭建 STT 成本监控面板、阈值告警与周报机制。",
+            "details": "Owner: Agent SRE He\nAcceptance: 成本监控 P95 刷新 ≤1 分钟；异常告警 <5 分钟触发；周报自动生成并归档 4 期。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 4,
+            "title": "日志告警与容量规划",
+            "description": "完善日志管道、告警策略与容量规划模型，支撑规模化试点。",
+            "details": "Owner: Agent SRE He\nAcceptance: 日志保留策略通过演练；容量模型覆盖 12 个月预测误差 <10%；重大告警响应 <5 分钟。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 5,
+            "title": "试点学校部署与反馈闭环",
+            "description": "协调试点学校部署、收集反馈并形成改进计划。",
+            "details": "Owner: Agent Field Wang\nAcceptance: 至少 2 所学校完成部署；满意度调查 ≥90%；反馈清单形成优先级排序并指派责任人。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          },
+          {
+            "id": 6,
+            "title": "里程碑复核与规模化决策",
+            "description": "评估自动化与试点效果，决定是否进入商用准备阶段。",
+            "details": "Owner: Agent Commander Li\nAcceptance: 复核纪要归档；商用准备 Go/No-Go 决策记录；资源补充需求提交给管理层。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 5
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "M6 正式商用准备",
+        "description": "完善安装分发、安全集成、容灾策略和运维保障，为正式商用做准备。",
+        "details": "目标：完成 MSIX/MSI 安装签名、IT 集成、离线容灾、运维手册与 SLA、穿透测试与性能压测。",
+        "testStrategy": "验收依据：安装失败率 <2%；SSO/RBAC 联调通过；容灾演练恢复时间 <15 分钟；SLA 草案获批；压测满足并发目标。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "安装打包与签名流程",
+            "description": "完成 MSIX/MSI 安装包、签名证书与升级通道。",
+            "details": "Owner: Agent Release Guo\nAcceptance: 安装失败率 <2%；签名证书与时间戳配置合规；升级流程 3 次演练无回滚。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          },
+          {
+            "id": 2,
+            "title": "IT 系统集成与部署",
+            "description": "完成 SSO、RBAC、Kiosk/Assigned Access 集成与 IT 运维对接。",
+            "details": "Owner: Agent IT Deng\nAcceptance: SSO/RBAC 联调用例 100% 通过；Kiosk 模式部署脚本交付；IT 运维手册完成评审。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          },
+          {
+            "id": 3,
+            "title": "离线容灾与数据保留策略",
+            "description": "制定并演练离线容灾、数据保留与恢复流程。",
+            "details": "Owner: Agent Resilience Luo\nAcceptance: 容灾演练恢复时间 <15 分钟；数据保留策略符合法规；恢复流程文档通过审计。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          },
+          {
+            "id": 4,
+            "title": "运维手册与 SLA 草案",
+            "description": "编写运维手册、SLA 草案及上线支持计划。",
+            "details": "Owner: Agent Ops Mei\nAcceptance: 运维手册通过 SRE 审核；SLA 草案获管理层批准；上线支持排班表覆盖首月。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          },
+          {
+            "id": 5,
+            "title": "安全穿透与性能压测",
+            "description": "完成穿透测试、性能压测并输出整改闭环。",
+            "details": "Owner: Agent Security Qiao\nAcceptance: 穿透测试 0 个高危漏洞；性能压测达到目标并留有 30% 裕量；整改项全部关闭。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          },
+          {
+            "id": 6,
+            "title": "商用上线决策与交付",
+            "description": "组织上线评审，确认是否进入正式商用并制定交付清单。",
+            "details": "Owner: Agent Commander Li\nAcceptance: Go/No-Go 决策记录；交付清单与责任矩阵确认；上线支持团队就绪。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 6
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Agents 员工名册",
+        "description": "建立项目内虚拟 Agent 员工角色与职责清单，供任务指派与协作参考。",
+        "details": "列出每位 Agent 的职能、覆盖范围与关键技能，以支撑里程碑任务的负责人分配。",
+        "testStrategy": "验收依据：名册覆盖所有负责人；每位 Agent 至少关联一条里程碑子任务；职责描述清晰可执行。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "medium",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Agent Commander Li",
+            "description": "项目指挥官 — 负责路线图、指标与跨团队协调。",
+            "details": "覆盖里程碑：1.4、2.5、3.5、4.5、5.6、6.6\n核心技能：项目治理、风险管理、利益相关方沟通。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 2,
+            "title": "Agent Audio Chen",
+            "description": "语音管线工程师 — 负责降噪、VAD、唤醒与 Whisper 优化。",
+            "details": "覆盖里程碑：1.1、2.4、3.3\n核心技能：音频信号处理、低延迟推理、模型部署。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 3,
+            "title": "Agent Backend Wu",
+            "description": "后端与权限工程师 — 负责 API、事件管线与 RBAC。",
+            "details": "覆盖里程碑：1.2、2.2\n核心技能：FastAPI/NestJS、Postgres/Timescale、权限模型设计。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 4,
+            "title": "Agent Client Zhao",
+            "description": "客户端工程师 — 负责 Flutter 多端、权限与同步体验。",
+            "details": "覆盖里程碑：1.3、2.1\n核心技能：Flutter、原生插件、后台保活与音频权限处理。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 5,
+            "title": "Agent Data Sun",
+            "description": "数据与可视化工程师 — 负责状态墙、报表与数据模型。",
+            "details": "覆盖里程碑：2.3、3.1、3.4\n核心技能：Timescale/ClickHouse、实时可视化、报表导出。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 6,
+            "title": "Agent Insights Meng",
+            "description": "学习洞察策划 — 负责干预规则、教师建议与反馈闭环。",
+            "details": "覆盖里程碑：3.2\n核心技能：教育行为分析、规则引擎、用户反馈系统。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 7,
+            "title": "Agent Automation Fang",
+            "description": "自动化工程师 — 负责报表、通知与工作流自动化。",
+            "details": "覆盖里程碑：4.1\n核心技能：工作流编排、消息队列、失败重试与监控。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 8,
+            "title": "Agent Security Qiao",
+            "description": "安全架构师 — 负责多租户隔离、安全审计与压测。",
+            "details": "覆盖里程碑：4.2、4.4、6.5\n核心技能：渗透测试、合规管理、零信任架构。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 9,
+            "title": "Agent Devices Lin",
+            "description": "设备运维工程师 — 负责设备自愈、远程配置与健康监控。",
+            "details": "覆盖里程碑：4.3、6.1\n核心技能：设备管理、远程配置、音频驱动与部署脚本。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 10,
+            "title": "Agent GPU Tang",
+            "description": "推理性能专家 — 负责 CUDA/OpenVINO 优化与功耗分析。",
+            "details": "覆盖里程碑：5.2\n核心技能：GPU 优化、OpenVINO、性能基准测试。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 11,
+            "title": "Agent SRE He",
+            "description": "站点可靠性工程师 — 负责成本监控、告警与容量规划。",
+            "details": "覆盖里程碑：5.3、5.4\n核心技能：可观测性、成本分析、容量规划。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 12,
+            "title": "Agent QA Zhou",
+            "description": "质量工程师 — 负责端到端自动化测试与覆盖率追踪。",
+            "details": "覆盖里程碑：5.1\n核心技能：E2E 测试框架、CI/CD、可视化报告。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 13,
+            "title": "Agent Field Wang",
+            "description": "场景运营经理 — 负责试点学校部署与反馈闭环。",
+            "details": "覆盖里程碑：5.5\n核心技能：客户运营、部署协调、反馈分析。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 14,
+            "title": "Agent Release Guo",
+            "description": "发布工程师 — 负责安装包、签名与升级通道。",
+            "details": "覆盖里程碑：6.1\n核心技能：MSIX/MSI、代码签名、版本管理与升级策略。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 15,
+            "title": "Agent IT Deng",
+            "description": "IT 集成工程师 — 负责 SSO、RBAC、Kiosk 集成与 IT 运维衔接。",
+            "details": "覆盖里程碑：6.2\n核心技能：企业身份管理、终端管控、ITSM 对接。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 16,
+            "title": "Agent Resilience Luo",
+            "description": "容灾工程师 — 负责离线容灾、数据保留与恢复演练。",
+            "details": "覆盖里程碑：6.3\n核心技能：灾备架构、数据治理、演练组织。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 17,
+            "title": "Agent Ops Mei",
+            "description": "运维策划 — 负责运维手册、SLA 草案与上线支持。",
+            "details": "覆盖里程碑：6.4\n核心技能：运维流程设计、服务级别管理、排班规划。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          },
+          {
+            "id": 18,
+            "title": "Agent Core Lead Han",
+            "description": "主代码工程师 —— 负责仓库架构与首轮代码实现。",
+            "details": "覆盖里程碑：1.1、1.2、1.3\n核心技能：Python 架构设计、跨团队协同、CI/CD 流程搭建。",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 7
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-09-24T03:24:28.710Z",
+      "description": "Default tasks context",
+      "updated": "2025-09-29T16:02:37.167Z"
+    }
+  }
+}

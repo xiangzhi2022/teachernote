@@ -1,0 +1,228 @@
+---
+description: "U.S. English DeepSpeech v0.9 model from Mozilla"
+url_format: "https://raw.githubusercontent.com/synesthesiam/{profile}/f3e0403759772406b1834bb6c2aa272d459ad6fc/{file}"
+
+default:
+  LICENSE:
+    bytes: 16725
+    sha256: 1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5
+  model/alphabet.txt:
+    bytes: 329
+    sha256: a29eab570b46a5aa60e2bfeaa40fb15ff0b4ce995bc16ba957ddf1a5e1f35304
+  model/output_graph.pbmm.gz.part-00:
+    bytes: 26214400
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: 14337cce412ab15514075ecacfc4f96b5fad6ec1879c5f8cb014b2cf7f62fa3b
+  model/output_graph.pbmm.gz.part-01:
+    bytes: 26214400
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: 1c1b992f9e968de4bb14f278b8c88e04d17758376dca459d779466721e9b3e80
+  model/output_graph.pbmm.gz.part-02:
+    bytes: 26214400
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: a247b40b2ef4b8b1d0c1158bd3af1ddcf95803e1fb2734dba39de39e80065756
+  model/output_graph.pbmm.gz.part-03:
+    bytes: 26214400
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: 82b5a50563d46d4381d0cecef92f1ddbd592a86a53852b5248f07519cc5a19ae
+  model/output_graph.pbmm.gz.part-04:
+    bytes: 26214400
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: 47f00fcc7f9e12acb58a20d889236bbd32a8d537aac94b07f543165e4984932e
+  model/output_graph.pbmm.gz.part-05:
+    bytes: 26214400
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: 12486b84def008126c3813920674e873a9e249748e554abd28a5f9377fc46995
+  model/output_graph.pbmm.gz.part-06:
+    bytes: 18044447
+    file-name: output_graph.pbmm
+    platform:
+    - machine: x86_64
+    sha256: 0f422fde51dcb0909b0cd2a3f838d3997567b4e4fd85440c01602609c47aa428
+  model/output_graph.tflite.gz:
+    bytes: 20838428
+    file-name: output_graph.tflite
+    platform:
+    - machine: armv6l
+    - machine: armv7l
+    - machine: arm64
+    - machine: aarch64
+    sha256: 305e1d7fb56f25a05e661e19f6517684a3d8b574137237625d95af526996195b
+  profile.yml:
+    bytes: 851
+    sha256: 11d2077f0bd2218dbd670011f8c8ffb9e5ae02adb310ebe8d2af725b33d8ef8a
+  slot_programs/rhasspy/number:
+    bytes: 651
+    sha256: d1f10ccea552c2c9ba2a59dd69705f8e82545592c7db5ca7078b462ed9d08387
+  stop_words.txt:
+    bytes: 530
+    sha256: c70d3a9220951c0d80c3bc83e751618a7384308162e52544f786b3406547d00b
+
+# Files needed for open transcription (pre-built model)
+open-transcription:
+  model/base.scorer.gz.part-00:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: f79f15cdfa98fc41874ccb5de3b2a984001406a07d151f3b6794071a0134f185
+  model/base.scorer.gz.part-01:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: c809f1d2882b6f9e1346982430b9358fede0f8467b40144d9794f644b88f4552
+  model/base.scorer.gz.part-02:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: deb879e548abc0577efe1fba481e697c6cd3e4f3576c767fb9712dd34bf7e9dd
+  model/base.scorer.gz.part-03:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 1fc6337b08f1bf29443b981b437a84b21a9b1a5b1313dff4558443d252467011
+  model/base.scorer.gz.part-04:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 1635effc795514e2e36d2d549ce382f64c356f25573e149ddf7474a10b0799e0
+  model/base.scorer.gz.part-05:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 5c634fbd5c1e825640a2f7ec6dc53d11ef1904e0c695d1db06481b0a985250ce
+  model/base.scorer.gz.part-06:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 30ad50f12816a4a83fd84b3d15899a58681c896fcc5354684e824e68b3523da4
+  model/base.scorer.gz.part-07:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 9db51caa5307b5ca2c5408024bfff07e7f8345a0aedb0920ec9f8d61c0d9c26d
+  model/base.scorer.gz.part-08:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: f71c994a143d572da1f9e9ce1f1ded832ac46ad797f67a33cbd09df516698ae0
+  model/base.scorer.gz.part-09:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 58144a575864d5d285bec745226708e97bfb7413fdaebf0eb64480e5ba3cd33c
+  model/base.scorer.gz.part-10:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: d7f09427ec4eb168daa8566d23424131c7f56669b98268132f12f370f68e90d9
+  model/base.scorer.gz.part-11:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 2d49e47d91bfea936e0c9ef09ab206643a6c8336403098f8fece23454f21b7d4
+  model/base.scorer.gz.part-12:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 27985c5a1e1076143f8f9fdae095d79928ff5125f5e56b502aea7c410a6612ce
+  model/base.scorer.gz.part-13:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 11b5c0fb148b3418df848c4c6d16ebd17a9ba95df49e2687102d947839173f87
+  model/base.scorer.gz.part-14:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 59ce5d98155765f67b139a36657322851c28b57f4a4e7d08fb31931162436f80
+  model/base.scorer.gz.part-15:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: cd4ea5b3a7736e1a510861fb63aa87e202b55f38851372b4cdfd5c1541ab3a81
+  model/base.scorer.gz.part-16:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 63d954934beb23e810e8aecbc89458419ce3444d95888986d7a18f2e0532ce01
+  model/base.scorer.gz.part-17:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 33ac3c1c740627077453fd74c77499d13a616c275b74b2d305355c9298ee4bbc
+  model/base.scorer.gz.part-18:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: ca53839d91234c7c7512d89d1e790882656f81f05e66c9a35534a8676f76dd29
+  model/base.scorer.gz.part-19:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: c147ff90caee56ab45a2dc90618a39ad48d23d76307a8f9a930a9bb08d231b41
+  model/base.scorer.gz.part-20:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: c52a583268634ea09cd594109e223fbceac1a664ab0784701e2c90b61e1e927b
+  model/base.scorer.gz.part-21:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: ee4815abe261058e9475e345965907ff4d0e3a5bf3085c817be5d325d0827d25
+  model/base.scorer.gz.part-22:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: c233cdc147a03875eaa6491e60b939bfdfe82ba0698c36c50f0cc669c5d90bbd
+  model/base.scorer.gz.part-23:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 4007d5775c6be9fd6bb8b92ca2459c37cdadeccd05b550829c14a6ef4d76f470
+  model/base.scorer.gz.part-24:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: daa3420238cb35e33b11200923b5f8ab879fbf58e2c56f25ed81c6427d715771
+  model/base.scorer.gz.part-25:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 994cc8aa296ab22d326896406fe3cccc7acf9bb8851989c723661cd8de7dee22
+  model/base.scorer.gz.part-26:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: e1e8105014a6216141b61e52fdc8e46fcac8c936a3fa6f9019156c29fb88d16b
+  model/base.scorer.gz.part-27:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 55e45e75b2e57aca21f256e07e4e6a25887c2163d9371461003b6073fd736863
+  model/base.scorer.gz.part-28:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 29ff51fc726828609960fbb15c359d8505e057264d59b8f090184d44c09cf977
+  model/base.scorer.gz.part-29:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 016854e719c47bd9233bec57ccf4e44ec9fffcc72281022a169859841fc87972
+  model/base.scorer.gz.part-30:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: 283afacd72d7bc1030a9eb64550eda2980541602c75b3503abaaf2dd4f5c990e
+  model/base.scorer.gz.part-31:
+    bytes: 26214400
+    file-name: base.scorer
+    sha256: a14429fe94b3351ebd83b2bb4793d3a4f8178c9dbe8bef3ba1a3b103fa4806e8
+  model/base.scorer.gz.part-32:
+    bytes: 11600061
+    file-name: base.scorer
+    sha256: 3fe92e751cc246d2e78be797ec8027bad4913a2857129be8dc4608286b448165
+
+# Files needed for mixed language modeling (pre-built + custom)
+mixed-language-model:
+  "base_language_model.fst.gz":
+    bytes: 37267066
+    sha256: 8e016f27d7c55a4759a0b0e7031b96ee2cbc74a6b6f33138a15950281937e886
+    file-name: "base_language_model.fst"
+
+# Files needed for text to speech
+text-to-speech:
+  "marytts/marytts-lang-en-5.2.jar":
+    bytes: 6908619
+    sha256: f46cc60abbf1b7444ac37a75e72f60f1aa566bf2448c458463f2f50369fcb3d1
+  "marytts/voice-cmu-slt-hsmm-5.2.jar":
+    bytes: 1242746
+    sha256: d012c43f109c60dba106741ce1c18a6caf4bb1476d7af8861ceaab4c655294cb
+
+# Sample sentences, etc.
+examples:
+  sentences.ini:
+    bytes: 506
+    sha256: c8df38800e6cfb83a3d01e6eea39346dbd40a969b8f78e7f276a0004d1b7835c

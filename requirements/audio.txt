@@ -1,0 +1,12 @@
+# Optional extras for audio enhancements. Install when platform dependencies are ready.
+# pvporcupine>=2.3.0,<3.0                # Wake-word detection (requires pvporcupine binaries)
+# silero-vad @ git+https://github.com/snakers4/silero-vad.git  # VAD (requires PyTorch)
+# rnnoise==0.4.0                         # Noise reduction (requires C/C++ toolchain)
+
+# Usage notes:
+# 1. 下载/部署模型文件后，设置环境变量：
+#    - RNNOISE_MODEL_PATH=/path/to/rnnoise-model
+#    - SILERO_VAD_MODEL_PATH=/path/to/silero-vad-model (可选)
+#    - PORCUPINE_KEYWORD_PATHS=/path/keyword.ppn:/path/other.ppn
+# 2. 在 `PipelineConfig` 中启用 `use_rnnoise` / `use_silero_vad` / `use_porcupine`。
+# 3. 确保设备具备兼容的 CPU/GPU 指令集，必要时编译本地库或预装运行时。

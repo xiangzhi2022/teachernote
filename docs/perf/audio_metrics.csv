@@ -1,0 +1,4 @@
+scenario,file,frames,repetitions,latency_avg_ms,latency_p95_ms,Ingest_avg_ms,Ingest_p95_ms,Noise Reduction_avg_ms,Noise Reduction_p95_ms,VAD_avg_ms,VAD_p95_ms,Wake Word_avg_ms,Wake Word_p95_ms,Transcription_avg_ms,Transcription_p95_ms,Post-process_avg_ms,Post-process_p95_ms,Total_avg_ms,Total_p95_ms
+classroom_silence,references\audio_samples\classroom_silence\classroom_silence.wav,393,5,32.975,34.582,0.264,0.284,0.184,0.215,11.892,12.601,1.143,1.365,17.195,18.387,2.287,3.013,32.975,34.582
+group_discussion,references\audio_samples\group_discussion\group_discussion.wav,1487,5,126.63,160.5,1.289,1.853,0.949,1.302,49.714,78.248,6.175,11.651,61.804,68.001,6.679,7.733,126.63,160.5
+teacher_monologue,references\audio_samples\teacher_monologue\teacher_monologue.wav,872,5,67.623,69.884,0.693,0.853,0.433,0.495,25.004,26.856,2.441,2.75,35.063,37.527,3.977,5.305,67.623,69.884

@@ -1,0 +1,55 @@
+# Task ID: 5
+# Title: M5 质量回归与规模化
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: 建立端到端自动化、性能与成本监控体系，支持规模化试点。
+# Details:
+目标：交付 E2E 自动化测试、CUDA/OpenVINO 推理优化、STT 成本监控与告警、日志告警与容量规划，以及试点学校部署反馈闭环。
+
+# Test Strategy:
+验收依据：自动化覆盖率 ≥85%；推理性能提升 ≥30%；重大告警响应 <5 分钟；试点学校满意度 ≥90%。
+
+# Subtasks:
+## 1. 端到端自动化测试体系 [pending]
+### Dependencies: None
+### Description: 构建跨端 E2E 测试、回归脚本与覆盖率统计。
+### Details:
+Owner: Agent QA Zhou
+Acceptance: 自动化覆盖 ≥85% 核心路径；CI 执行时间 <25 分钟；失败用例生成可读报告。
+
+## 2. CUDA/OpenVINO 推理优化 [pending]
+### Dependencies: None
+### Description: 优化 Whisper 推理在 GPU/CPU 的性能与资源占用。
+### Details:
+Owner: Agent GPU Tang
+Acceptance: CUDA 路径性能提升 ≥30%；OpenVINO CPU 资源占用下降 ≥20%；功耗统计报告归档。
+
+## 3. STT 成本监控与告警 [pending]
+### Dependencies: None
+### Description: 搭建 STT 成本监控面板、阈值告警与周报机制。
+### Details:
+Owner: Agent SRE He
+Acceptance: 成本监控 P95 刷新 ≤1 分钟；异常告警 <5 分钟触发；周报自动生成并归档 4 期。
+
+## 4. 日志告警与容量规划 [pending]
+### Dependencies: None
+### Description: 完善日志管道、告警策略与容量规划模型，支撑规模化试点。
+### Details:
+Owner: Agent SRE He
+Acceptance: 日志保留策略通过演练；容量模型覆盖 12 个月预测误差 <10%；重大告警响应 <5 分钟。
+
+## 5. 试点学校部署与反馈闭环 [pending]
+### Dependencies: None
+### Description: 协调试点学校部署、收集反馈并形成改进计划。
+### Details:
+Owner: Agent Field Wang
+Acceptance: 至少 2 所学校完成部署；满意度调查 ≥90%；反馈清单形成优先级排序并指派责任人。
+
+## 6. 里程碑复核与规模化决策 [pending]
+### Dependencies: None
+### Description: 评估自动化与试点效果，决定是否进入商用准备阶段。
+### Details:
+Owner: Agent Commander Li
+Acceptance: 复核纪要归档；商用准备 Go/No-Go 决策记录；资源补充需求提交给管理层。
+

@@ -1,0 +1,74 @@
+# Task ID: 1
+# Title: M0–M1 基础能力上线
+# Status: in-progress
+# Dependencies: None
+# Priority: high
+# Description: 冻结协议与权限模型，交付端侧语音管线与事件入库的最小可用版本。
+# Details:
+目标：完成 RNNoise+Silero+Porcupine+Whisper 管线、FastAPI/NestJS 原型、Postgres/Timescale/S3 基础设施并交付 Android 采集 App。
+
+# Test Strategy:
+验收依据：端侧平均响应 ≤300ms、事件入库成功率 ≥95%、Android 端完成 1 节试听课堂试运行。
+
+# Subtasks:
+## 1. 端侧语音管线 MVP [in-progress]
+### Dependencies: None
+### Description: 实现 RNNoise/Silero VAD/Porcupine 唤醒/Whisper.cpp tiny.zh 推理串联，输出事件结构。
+### Details:
+Owner: Agent Audio Chen
+Acceptance: 单设备端到端延迟 ≤300ms；静默误触发率 <2%；连续 30 分钟运行无崩溃日志。
+
+## 2. 后端事件管线与基础设施 [in-progress]
+### Dependencies: None
+### Description: 搭建 FastAPI/NestJS PoC、NATS 通道、Postgres/Timescale Schema 与 S3 加密存储。
+### Details:
+Owner: Agent Backend Wu
+Acceptance: API 延迟 P95 <150ms；事件写入成功率 ≥95%；S3 对象启用 AES-256 与 KMS 分发。
+
+## 3. Android 采集端 MVP [in-progress]
+### Dependencies: None
+### Description: 交付 Flutter Android 端录音 App，支持后台保活与事件上报。
+### Details:
+Owner: Agent Client Zhao
+Acceptance: 后台驻留时长 ≥45 分钟无掉线；成功上报≥1 节试听课堂（30 分钟）全部事件；权限弹窗完整覆盖。
+
+## 4. 里程碑验收与指标对齐 [in-progress]
+### Dependencies: None
+### Description: 组织试听课堂试点，校准 API、端侧延迟与事件准确率指标。
+### Details:
+Owner: Agent Commander Li
+Acceptance: 试点课堂完成验收记录；三项核心指标达标并归档于里程碑报告；风险与后续计划提交给 Steering Meeting。
+
+## 5. 审计日志迁移收尾与 Timescale 验证 [done]
+### Dependencies: None
+### Description: 完成 audit_event_logs 迁移脚本 wiring，补充索引策略并重新执行 Timescale/NATS 验证流程。
+### Details:
+Owner: Agent Backend Wu
+Due: 2025-10-09
+Acceptance: Alembic 迁移在 staging 落地，提供 psql 查询与 NATS 订阅输出截图；`docs/api/events_poc_runbook.md` 更新验证结果。
+Notes: 2025-09-30 — Timescale 索引与保留策略已更新至 `TimescaleDB/README.md`，保留/压缩 SQL 示例同步完成。
+
+## 6. Android KeyStore 集成与功耗报告 [pending]
+### Dependencies: None
+### Description: 在 APK MVP 中落地 KeyStore 加密流程，提交 30/45 分钟功耗测试报告并更新安全文档。
+### Details:
+Owner: Agent Client Zhao
+Due: 2025-10-12
+Acceptance: KeyStore 集成通过 instrumentation 测试，功耗脚本覆盖两段课堂；`docs/security/android_keystore_demo.md` 与 `docs/client/release_notes.md` 补充结果。
+
+## 7. 模型依赖内网镜像与延迟复测 [pending]
+### Dependencies: None
+### Description: 部署 Whisper/RNNoise/Silero/Porcupine 内网镜像，完成端到端延迟复测并刷新 Benchmark。
+### Details:
+Owner: Agent Audio Chen（协同 DevOps）
+Due: 2025-10-08
+Acceptance: 内网镜像可用于 CI/端侧拉取；`docs/perf/audio.md` 与 `audio_metrics.csv` 更新新基线；记录镜像地址与维护责任人。
+
+## 8. 日常风险播报与任务状态同步 [in-progress]
+### Dependencies: None
+### Description: 每日 Slack 汇报 M0–M1 风险与进度，关键交付合入后同步更新 Taskmaster 状态。
+### Details:
+Owner: Agent Commander Li
+Due: 2025-10-13 (rolling)
+Acceptance: Slack 日报连续无缺，Taskmaster 任务状态在交付当日更新，周报包含风险闭环记录。
+

@@ -1,0 +1,48 @@
+# Task ID: 3
+# Title: M3 智能洞察迭代
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: 上线知识点摘要、学习干预与 STT 成本优化，强化报表。
+# Details:
+目标：交付知识点/作业摘要、学习干预提示、Whisper 成本优化策略以及可导出报表与 TopN 行为榜。
+
+# Test Strategy:
+验收依据：摘要准确度 ≥90%；干预提示命中率 ≥70%；Whisper 成本下降 ≥25%；报表导出成功率 100%。
+
+# Subtasks:
+## 1. 知识点与作业摘要引擎 [pending]
+### Dependencies: None
+### Description: 训练并上线知识点/作业摘要模型，输出与教学计划匹配的要点。
+### Details:
+Owner: Agent Data Sun
+Acceptance: 人工抽查 50 条摘要准确率 ≥90%；摘要生成耗时 ≤5s；支持 PDF 导出对齐排版。
+
+## 2. 学习干预提示体系 [pending]
+### Dependencies: None
+### Description: 设计行为规则、模型触发阈值与提醒节奏，面向教师推送干预建议。
+### Details:
+Owner: Agent Insights Meng
+Acceptance: 试点 3 班级，干预提示命中率 ≥70%；误报率 <15%；提示内容支持教师二次编辑与反馈闭环。
+
+## 3. Whisper 成本优化方案 [pending]
+### Dependencies: None
+### Description: 制定模型阶梯、批处理与推理管线优化，降低 STT 成本。
+### Details:
+Owner: Agent Audio Chen
+Acceptance: 成本基准与优化前后对比报告；平均单小时课堂 STT 成本下降 ≥25%；性能下降不超过 5%。
+
+## 4. 报表导出与 TopN 行为榜 [pending]
+### Dependencies: None
+### Description: 完善 Timescale/ClickHouse 报表，支持 PDF/CSV 导出与 TopN 动态榜单。
+### Details:
+Owner: Agent Data Sun
+Acceptance: 报表导出 100% 成功；TopN 榜单按自定义时间范围刷新 <3s；导出文件含角色权限过滤。
+
+## 5. 里程碑复盘与实验计划 [pending]
+### Dependencies: None
+### Description: 主持功能演示、指标复盘和下一阶段实验排期。
+### Details:
+Owner: Agent Commander Li
+Acceptance: 复盘纪要存档；实验 backlog 优先级排序；关键风险与资源缺口提交 Steering 审议。
+

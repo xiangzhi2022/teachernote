@@ -1,0 +1,48 @@
+# Task ID: 4
+# Title: M4 自动化与扩展
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: 实现自动化报表、跨校部署、设备自治和安全审计能力。
+# Details:
+目标：搭建报表/通知自动化、跨校多租户隔离、设备自愈与远程配置、完善安全审计。
+
+# Test Strategy:
+验收依据：自动化流程成功率 ≥98%；多租户隔离安全测试通过；设备自愈恢复率 ≥90%；安全审计覆盖关键事件。
+
+# Subtasks:
+## 1. 报表与通知自动化 [pending]
+### Dependencies: None
+### Description: 构建可配置的报表/通知工作流，支持定时发送与条件触发。
+### Details:
+Owner: Agent Automation Fang
+Acceptance: 自动化流程成功率 ≥98%；支持 Cron 与事件触发两类策略；失败重试与告警闭环。
+
+## 2. 跨校多租户隔离 [pending]
+### Dependencies: None
+### Description: 设计并实现跨校租户隔离、配置管理与资源配额策略。
+### Details:
+Owner: Agent Security Qiao
+Acceptance: 租户级数据隔离渗透测试通过；配置变更审计留痕；资源配额超限触发告警。
+
+## 3. 设备自治与远程配置 [pending]
+### Dependencies: None
+### Description: 实现设备自愈策略、远程配置下发与健康度监控。
+### Details:
+Owner: Agent Devices Lin
+Acceptance: 自愈策略 90% 情况下 5 分钟内恢复；远程配置 100 台设备同步成功率 ≥98%；健康度仪表板实时刷新。
+
+## 4. 安全审计与合规强化 [pending]
+### Dependencies: None
+### Description: 完善安全日志、审计报表与合规策略，覆盖关键操作事件。
+### Details:
+Owner: Agent Security Qiao
+Acceptance: 审计日志覆盖 100% 关键操作；合规检查清单通过外部评审；敏感操作告警 <1 分钟触达。
+
+## 5. 里程碑评估与扩展策略 [pending]
+### Dependencies: None
+### Description: 主持跨校部署演示、审阅指标并规划后续扩展路线。
+### Details:
+Owner: Agent Commander Li
+Acceptance: 部署报告归档；风险/依赖列表更新；扩展策略获得管理层确认。
+
